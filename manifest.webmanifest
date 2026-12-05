@@ -1,0 +1,10 @@
+{
+  "name": "ASGARD SB-NFT AI Agent Wallet",
+  "short_name": "ASGARD Wallet",
+  "description": "Dual-Biometric 2-of-2 + Terminal 3 DID + Soulbound KYC-NFT AI Agent Wallet on Gno.land Onyx",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07090a",
+  "theme_color": "#7cff4f",
+  "icons": []
+}

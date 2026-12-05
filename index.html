@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ASGARD SB-NFT AI Agent Wallet — Gno.land Onyx + Terminal 3</title>
+  <title>ASGARD SB-NFT AI Agent Wallet — Gno.land + Terminal 3</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#7cff4f" />
   <style>
     :root {
       --bg: #07090a;
-      --panel: #101417;
-      --border: #2a343d;
+      --panel: #101519;
+      --panel-2: #0b0f12;
+      --border: #253038;
       --text: #e8ffe0;
       --accent: #7cff4f;
-      --muted: #b8c7be;
+      --purple: #c9a0ff;
+      --muted: #9eb0a5;
       --danger: #ff8a8a;
     }
     * { box-sizing: border-box; }
@@ -20,158 +24,417 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem;
+      line-height: 1.55;
+      padding: 1.5rem 1rem 3rem;
     }
-    main { max-width: 820px; margin: 0 auto; }
-    h1 { color: var(--accent); margin-top: 0; font-size: 1.75rem; }
+    main { max-width: 920px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { color: var(--accent); margin: 0; font-size: 1.6rem; }
+    .subtitle { color: var(--muted); margin: 0.25rem 0 0; font-size: 0.95rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 1.25rem;
       margin-bottom: 1.25rem;
     }
-    label { display: block; font-weight: 600; margin-top: 0.75rem; }
+    h2 { margin-top: 0; font-size: 1.15rem; color: var(--purple); }
+    label { display: block; font-weight: 600; margin-top: 0.75rem; font-size: 0.9rem; }
     input {
       width: 100%;
-      padding: 0.6rem;
+      padding: 0.6rem 0.75rem;
       margin-top: 0.3rem;
-      background: #07090a;
+      background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: monospace;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88rem;
     }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
     button {
-      margin-top: 1rem;
-      padding: 0.7rem 1.2rem;
+      padding: 0.65rem 1.1rem;
       background: var(--accent);
       color: #07090a;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
+      font-size: 0.9rem;
     }
+    button:hover { opacity: 0.92; }
     button.secondary {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
-      margin-left: 0.5rem;
+    }
+    button.danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid #ffd84f;
+      outline-offset: 2px;
     }
     pre {
       background: #050708;
       border: 1px solid var(--border);
-      padding: 0.85rem;
-      border-radius: 6px;
+      padding: 0.9rem;
+      border-radius: 8px;
       overflow-x: auto;
-      font-size: 0.85rem;
-      color: var(--accent);
+      font-size: 0.82rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
     }
-    a { color: var(--accent); }
-    .status { font-weight: 700; margin-top: 0.75rem; }
+    .bio-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem;
+      margin-top: 0.75rem;
+    }
+    .status { font-weight: 700; margin-top: 0.75rem; min-height: 1.4rem; }
     .ok { color: var(--accent); }
     .err { color: var(--danger); }
+    a { color: var(--accent); }
+    .kpi { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .small { font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
-    <h1>ASGARD KYC / Soulbound-NFT AI Agent Wallet</h1>
-    <p><strong>No Ledger. No paper seed phrase.</strong> Dual-Biometric 2-of-2 + Terminal 3 DID + Soulbound Identity deployed live on Gno.land Onyx Testnet (<code>onyx-1</code>).</p>
+    <header>
+      <div>
+        <h1>ASGARD SB-NFT AI Agent Wallet</h1>
+        <p class="subtitle">No Ledger. No paper seed phrase. Dual-Biometric 2-of-2 + Terminal 3 DID on Gno.land Onyx.</p>
+      </div>
+      <div>
+        <span id="walletBadge" class="badge">RAM-Only Mode</span>
+      </div>
+    </header>
 
-    <div class="card">
-      <h2>Live On-Chain Realm (Gno.land Onyx)</h2>
-      <p>Realm: <code>gno.land/r/g13qfujmsrfmhzvudu3wzuyf9pcl0tyzx3lwzxtf/sbnftwallet</code></p>
-      <p>First Mint TX (Block 1634483): <code>Xq3Vi+CzPQ2t6ZvsrIqf4Iee1iwMqxQx2KYf7ah7bAU=</code></p>
-      <p><a href="https://onyx.testnets.gno.land/r/g13qfujmsrfmhzvudu3wzuyf9pcl0tyzx3lwzxtf/sbnftwallet" target="_blank" rel="noopener noreferrer">Open Live gnoweb Dashboard &rarr;</a></p>
+    <div class="grid">
+      <section class="card" aria-labelledby="h-chain">
+        <h2 id="h-chain">1. Live Gno.land Onyx State</h2>
+        <p class="small">Realm: <code>gno.land/r/g13qfujmsrfmhzvudu3wzuyf9pcl0tyzx3lwzxtf/sbnftwallet</code></p>
+        <div class="row">
+          <button id="btnRefresh" type="button">Refresh Live Blockchain</button>
+          <button id="btnAdena" type="button" class="secondary">Connect Adena Wallet</button>
+        </div>
+        <p id="chainStatus" class="status" role="status" aria-live="polite"></p>
+        <pre id="chainRender">Loading live state from https://rpc.onyx.testnets.gno.land:443 ...</pre>
+        <p class="small">
+          <a href="https://onyx.testnets.gno.land/r/g13qfujmsrfmhzvudu3wzuyf9pcl0tyzx3lwzxtf/sbnftwallet" target="_blank" rel="noopener noreferrer">Open on gnoweb &rarr;</a>
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="h-bio">
+        <h2 id="h-bio">2. Dual-Biometric 2-of-2 + Terminal 3 DID</h2>
+        <p class="small">Zero cookies, zero localStorage. Biometric factors are hashed in RAM and wiped immediately.</p>
+
+        <label for="t3did">Terminal 3 DID (Verified Identity)</label>
+        <input id="t3did" value="did:t3n:c5661a4dd64af89d5b48f482f5a311f8c259a85a" />
+
+        <label for="agent">AI Agent Gno Address</label>
+        <input id="agent" value="g1agent0000000000000000000000000000000002" />
+
+        <div class="bio-box">
+          <strong>Biometric Factor #1 (Device / Passkey):</strong>
+          <div id="bio1State" class="small">Not verified yet</div>
+          <button id="btnBio1" type="button" class="secondary">Verify Factor #1 (WebAuthn / RAM)</button>
+        </div>
+
+        <div class="bio-box">
+          <strong>Biometric Factor #2 (Secondary / Voice):</strong>
+          <div id="bio2State" class="small">Not verified yet</div>
+          <button id="btnBio2" type="button" class="secondary">Verify Factor #2 (WebAuthn / RAM)</button>
+        </div>
+
+        <div class="row">
+          <button id="btnMint" type="button">Mint Soulbound KYC-NFT</button>
+          <button id="btnFreeze" type="button" class="danger">Freeze AI Agent</button>
+          <button id="btnWipe" type="button" class="secondary">Zero-Trace Wipe</button>
+        </div>
+        <p id="appStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
     </div>
 
-    <div class="card">
-      <h2>Dual-Biometric 2-of-2 Commitment Generator (RAM-Only)</h2>
-      <p>Zero storage, zero cookies. Generates two distinct SHA-256 biometric commitments in RAM (using WebAuthn when available on localhost/HTTPS, or ephemeral cryptographic challenge fallback) and produces the exact <code>gnokey</code> call.</p>
-
-      <label for="t3did">Terminal 3 DID</label>
-      <input id="t3did" value="did:t3n:asgard-onyx-0001" />
-
-      <label for="agent">AI Agent Gno Address</label>
-      <input id="agent" value="g1agent0000000000000000000000000000000002" />
-
-      <button id="btnGen" type="button">Generate 2-of-2 Biometric Commitments (RAM)</button>
-      <button id="btnWipe" type="button" class="secondary">Zero-Trace Wipe</button>
-
-      <div id="status" class="status" role="status" aria-live="polite"></div>
-      <pre id="out">// Click "Generate 2-of-2 Biometric Commitments" to derive commitments in RAM...</pre>
-    </div>
+    <section class="card" aria-labelledby="h-tx">
+      <h2 id="h-tx">3. Transaction Payload / CLI Fallback</h2>
+      <p class="small">When Adena Wallet is installed, clicking <strong>Mint</strong> or <strong>Freeze</strong> signs directly in the browser. Otherwise, the verified commitment command is prepared below.</p>
+      <pre id="txOut">// Verify Factor #1 and Factor #2 above to unlock MintSoulbound...</pre>
+    </section>
   </main>
 
   <script>
-    const out = document.getElementById("out");
-    const status = document.getElementById("status");
+    const REALM_PATH = "gno.land/r/g13qfujmsrfmhzvudu3wzuyf9pcl0tyzx3lwzxtf/sbnftwallet";
+    const RPC_URL = "https://rpc.onyx.testnets.gno.land:443";
 
-    async function sha256Hex(bytes) {
-      const hash = await crypto.subtle.digest("SHA-256", bytes);
-      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    // Strictly RAM-only state (lost on reload by design)
+    const state = {
+      adenaAddr: null,
+      bio1Commit: null,
+      bio2Commit: null,
+      kycHash: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    async function sha256HexAndWipe(bytes) {
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      bytes.fill(0); // Zero-Trace wipe
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function randomBytes(n) {
-      const arr = new Uint8Array(n);
-      crypto.getRandomValues(arr);
-      return arr;
-    }
+    async function verifyBiometricFactor(factorNum) {
+      const challenge = new Uint8Array(32);
+      crypto.getRandomValues(challenge);
 
-    document.getElementById("btnGen").addEventListener("click", async () => {
-      try {
-        const t3Did = document.getElementById("t3did").value.trim();
-        const agent = document.getElementById("agent").value.trim();
-        if (!t3Did.startsWith("did:")) {
-          status.className = "status err";
-          status.textContent = "NON: Terminal 3 DID must start with did:";
-          return;
+      // Try real WebAuthn hardware biometric prompt when on secure context (HTTPS/localhost)
+      if (window.PublicKeyCredential && window.isSecureContext) {
+        try {
+          const userId = new Uint8Array(16);
+          crypto.getRandomValues(userId);
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: { name: "ASGARD SB-NFT Wallet" },
+              user: {
+                id: userId,
+                name: `asgard-factor-${factorNum}`,
+                displayName: `ASGARD Biometric Factor #${factorNum}`
+              },
+              pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+              authenticatorSelection: { userVerification: "required" },
+              timeout: 30000
+            }
+          });
+          const raw = new Uint8Array(cred.rawId);
+          const commit = await sha256HexAndWipe(raw);
+          challenge.fill(0);
+          return { commit, mode: "WebAuthn Hardware Biometric" };
+        } catch {
+          // Fall back to ephemeral WebCrypto challenge if user cancels or no authenticator present
         }
+      }
 
-        const enc = new TextEncoder();
-        const kycBuf = enc.encode("kyc:" + t3Did);
-        const bio1Buf = randomBytes(32);
-        const bio2Buf = randomBytes(32);
+      const commit = await sha256HexAndWipe(challenge);
+      return { commit, mode: "Ephemeral WebCrypto RAM Challenge" };
+    }
 
-        const kycHash = await sha256Hex(kycBuf);
-        const bio1Commit = await sha256Hex(bio1Buf);
-        const bio2Commit = await sha256Hex(bio2Buf);
+    async function refreshBlockchain() {
+      $("chainStatus").className = "status";
+      $("chainStatus").textContent = "Querying Onyx testnet...";
+      try {
+        const queryData = new TextEncoder().encode(REALM_PATH + ":");
+        const hexData = "0x" + Array.from(queryData).map((b) => b.toString(16).padStart(2, "0")).join("");
+        const url = `${RPC_URL}/abci_query?path=%22vm/qrender%22&data=${hexData}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        const b64 = json?.result?.response?.ResponseBase?.Data;
+        if (!b64) throw new Error("Empty ABCI response");
+        const decoded = atob(b64);
+        $("chainRender").textContent = decoded;
+        $("chainStatus").className = "status ok";
+        $("chainStatus").textContent = "SIC: Live state synced from Gno.land Onyx (onyx-1).";
+      } catch (e) {
+        $("chainStatus").className = "status err";
+        $("chainStatus").textContent = "NON: Could not reach RPC (" + (e.message || e) + ")";
+      }
+    }
 
-        // Zero-trace wipe of raw buffers in RAM
-        kycBuf.fill(0);
-        bio1Buf.fill(0);
-        bio2Buf.fill(0);
+    $("btnRefresh").addEventListener("click", refreshBlockchain);
 
-        status.className = "status ok";
-        status.textContent = "SIC: 2-of-2 commitments derived in RAM and raw buffers wiped.";
+    $("btnAdena").addEventListener("click", async () => {
+      if (!window.adena) {
+        $("appStatus").className = "status err";
+        $("appStatus").textContent = "NON: Adena Wallet extension not detected (CLI mode remains available).";
+        return;
+      }
+      try {
+        await window.adena.AddEstablish("ASGARD SB-NFT Wallet");
+        const acct = await window.adena.GetAccount();
+        state.adenaAddr = acct?.data?.address || null;
+        if (state.adenaAddr) {
+          $("walletBadge").textContent = "Adena: " + state.adenaAddr.slice(0, 10) + "...";
+          $("appStatus").className = "status ok";
+          $("appStatus").textContent = "SIC: Connected Adena Wallet.";
+        }
+      } catch (e) {
+        $("appStatus").className = "status err";
+        $("appStatus").textContent = "NON: Adena connection declined.";
+      }
+    });
 
-        out.textContent =
+    $("btnBio1").addEventListener("click", async () => {
+      const r = await verifyBiometricFactor(1);
+      state.bio1Commit = r.commit;
+      $("bio1State").textContent = `SIC (${r.mode}): ${r.commit.slice(0, 16)}...`;
+      $("bio1State").className = "small ok";
+    });
+
+    $("btnBio2").addEventListener("click", async () => {
+      const r = await verifyBiometricFactor(2);
+      state.bio2Commit = r.commit;
+      $("bio2State").textContent = `SIC (${r.mode}): ${r.commit.slice(0, 16)}...`;
+      $("bio2State").className = "small ok";
+    });
+
+    $("btnMint").addEventListener("click", async () => {
+      const t3Did = $("t3did").value.trim();
+      const agent = $("agent").value.trim();
+      if (!t3Did.startsWith("did:") || t3Did.length < 12) {
+        $("appStatus").className = "status err";
+        $("appStatus").textContent = "NON: Enter a valid Terminal 3 DID (did:...).";
+        return;
+      }
+      if (!state.bio1Commit || !state.bio2Commit) {
+        $("appStatus").className = "status err";
+        $("appStatus").textContent = "NON: Dual-Biometric 2-of-2 required — verify BOTH Factor #1 and Factor #2 first.";
+        return;
+      }
+      if (state.bio1Commit === state.bio2Commit) {
+        $("appStatus").className = "status err";
+        $("appStatus").textContent = "LATRATUS!: Biometric factors must be distinct.";
+        return;
+      }
+
+      const kycBytes = new TextEncoder().encode("kyc:" + t3Did);
+      state.kycHash = await sha256HexAndWipe(kycBytes);
+
+      const cliCmd =
 `gnokey maketx call \\
-  -pkgpath "gno.land/r/g13qfujmsrfmhzvudu3wzuyf9pcl0tyzx3lwzxtf/sbnftwallet" \\
+  -pkgpath "${REALM_PATH}" \\
   -func "MintSoulbound" \\
   -args "${t3Did}" \\
-  -args "${kycHash}" \\
-  -args "${bio1Commit}" \\
-  -args "${bio2Commit}" \\
+  -args "${state.kycHash}" \\
+  -args "${state.bio1Commit}" \\
+  -args "${state.bio2Commit}" \\
   -args "${agent}" \\
   -gas-fee "1000000ugnot" \\
   -gas-wanted "5000000" \\
   -max-deposit "1000000ugnot" \\
   -chainid "onyx-1" \\
-  -remote "https://rpc.onyx.testnets.gno.land:443" \\
+  -remote "${RPC_URL}" \\
   -broadcast asgard_owner`;
-      } catch (e) {
-        status.className = "status err";
-        status.textContent = "NON: " + (e.message || String(e));
+
+      $("txOut").textContent = cliCmd;
+
+      if (window.adena && state.adenaAddr) {
+        try {
+          const res = await window.adena.DoContract({
+            messages: [{
+              type: "/vm.m_call",
+              value: {
+                caller: state.adenaAddr,
+                send: "",
+                pkg_path: REALM_PATH,
+                func: "MintSoulbound",
+                args: [t3Did, state.kycHash, state.bio1Commit, state.bio2Commit, agent]
+              }
+            }],
+            gasFee: 1000000,
+            gasWanted: 5000000,
+            memo: "ASGARD SB-NFT Mint (T3 DID)"
+          });
+          $("appStatus").className = "status ok";
+          $("appStatus").textContent = "SIC: Submitted via Adena Wallet! Hash: " + (res?.data?.hash || "ok");
+          setTimeout(refreshBlockchain, 2500);
+          return;
+        } catch (e) {
+          $("appStatus").className = "status err";
+          $("appStatus").textContent = "NON: Adena broadcast failed, CLI command ready below.";
+          return;
+        }
       }
+
+      $("appStatus").className = "status ok";
+      $("appStatus").textContent = "SIC: 2-of-2 commitments ready (connect Adena to sign in browser, or run CLI below).";
     });
 
-    document.getElementById("btnWipe").addEventListener("click", () => {
-      out.textContent = "// RAM workspace wiped.";
-      status.className = "status ok";
-      status.textContent = "SIC: Zero-Trace wipe complete.";
+    $("btnFreeze").addEventListener("click", async () => {
+      const cliCmd =
+`gnokey maketx call \\
+  -pkgpath "${REALM_PATH}" \\
+  -func "FreezeAgent" \\
+  -args "true" \\
+  -gas-fee "1000000ugnot" \\
+  -gas-wanted "2000000" \\
+  -chainid "onyx-1" \\
+  -remote "${RPC_URL}" \\
+  -broadcast asgard_owner`;
+      $("txOut").textContent = cliCmd;
+
+      if (window.adena && state.adenaAddr) {
+        try {
+          await window.adena.DoContract({
+            messages: [{
+              type: "/vm.m_call",
+              value: {
+                caller: state.adenaAddr,
+                send: "",
+                pkg_path: REALM_PATH,
+                func: "FreezeAgent",
+                args: ["true"]
+              }
+            }],
+            gasFee: 1000000,
+            gasWanted: 2000000,
+            memo: "ASGARD Freeze AI Agent"
+          });
+          $("appStatus").className = "status ok";
+          $("appStatus").textContent = "LATRATUS!: AI Agent frozen on-chain via Adena!";
+          setTimeout(refreshBlockchain, 2500);
+          return;
+        } catch {
+          // fallback to CLI
+        }
+      }
+      $("appStatus").className = "status ok";
+      $("appStatus").textContent = "LATRATUS!: FreezeAgent kill-switch command prepared below.";
     });
+
+    $("btnWipe").addEventListener("click", () => {
+      state.bio1Commit = null;
+      state.bio2Commit = null;
+      state.kycHash = null;
+      $("bio1State").textContent = "Not verified yet";
+      $("bio1State").className = "small";
+      $("bio2State").textContent = "Not verified yet";
+      $("bio2State").className = "small";
+      $("txOut").textContent = "// RAM workspace wiped.";
+      $("appStatus").className = "status ok";
+      $("appStatus").textContent = "SIC: Zero-Trace RAM wipe complete.";
+    });
+
+    // Auto-load live blockchain state on page open
+    refreshBlockchain();
   </script>
 </body>
 </html>
