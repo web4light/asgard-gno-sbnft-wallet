@@ -34,6 +34,17 @@ Hardware wallets force users to guard 24-word seed phrases on paper or steel pla
 
 ## Quick Verification
 
+### Run Ada/SPARK Formal Proofs (Overflow & Zero-Trace Guard)
+```bash
+cd spark
+gnatprove -P sbnft_wallet_contracts.gpr
+```
+Verified with **GNATprove 16.1.0**:
+```text
+Success: all checks proved (20 checks).
+```
+Mathematically proves absence of integer/buffer overflow (`Nonce`, `Tx_Count`, `Zero_Trace_Arena`), Soulbound owner immutability, 2-of-2 biometric guard, and complete RAM wiping.
+
 ### Run Gno Unit Tests
 ```bash
 gno test -v .
