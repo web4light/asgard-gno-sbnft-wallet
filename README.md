@@ -67,4 +67,4 @@ Open `index.html` locally in any modern browser (zero external scripts, zero coo
 ---
 
 ## License
-Apache-2.0
+GNU General Public License v3.0 ([LICENSE](LICENSE))
